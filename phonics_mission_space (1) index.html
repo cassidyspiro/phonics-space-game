@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phonics Mission Through Space 🚀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#0a0a2e;color:#F9FAFB;min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle linear infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+#app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px;min-height:100vh}
+.screen{display:none;animation:fadeIn .4s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.logo{font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3.4rem);text-align:center;background:linear-gradient(135deg,#FFE66D,#FF6B6B,#A78BFA,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:8px}
+.rocket{font-size:4rem;display:block;text-align:center;margin:10px 0;animation:float 2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tagline{text-align:center;font-size:1.2rem;font-weight:700;color:#CBD5E1;margin-bottom:28px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:20px 24px;margin-bottom:20px;backdrop-filter:blur(10px)}
+.card h2{font-family:'Fredoka One',cursive;font-size:1.35rem;color:#FFE66D;margin-bottom:10px}
+.card p,.card li{font-size:1rem;line-height:1.6;color:#CBD5E1}
+.card ul{padding-left:20px;margin-top:8px}
+.card li{margin-bottom:4px}
+.btn-primary{display:block;margin:0 auto 16px;background:linear-gradient(135deg,#7C3AED,#3B82F6);color:white;font-family:'Fredoka One',cursive;font-size:1.4rem;padding:16px 48px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 6px 24px rgba(124,58,237,.5);transition:transform .1s,box-shadow .1s;letter-spacing:1px}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 8px 32px rgba(124,58,237,.7)}
+.btn-primary:active{transform:scale(.97)}
+.name-label{display:block;text-align:center;font-size:1rem;font-weight:700;color:#94A3B8;margin-bottom:8px}
+.name-input{width:100%;max-width:300px;display:block;margin:0 auto 24px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 18px;color:white;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:700;outline:none;transition:border-color .2s;text-align:center}
+.name-input:focus{border-color:#7C3AED}
+.map-title{font-family:'Fredoka One',cursive;font-size:2rem;color:#FFE66D;text-align:center}
+.map-sub{color:#94A3B8;font-size:1rem;text-align:center;margin-top:4px;margin-bottom:16px}
+.prog-wrap{background:rgba(255,255,255,.1);border-radius:20px;height:16px;overflow:hidden;margin-bottom:6px}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7C3AED,#60A5FA);transition:width .5s ease}
+.prog-label{text-align:center;font-size:.9rem;color:#94A3B8;margin-bottom:20px}
+.planet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;margin-bottom:30px}
+.planet-card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.planet-card:hover:not(.locked){transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.planet-card.locked{opacity:.4;cursor:not-allowed}
+.planet-card.completed{border-color:#10B981}
+.planet-check{position:absolute;top:8px;right:12px;font-size:1.2rem;color:#10B981;font-weight:900}
+.planet-lock{position:absolute;top:8px;right:12px;font-size:1.2rem}
+.planet-emoji{font-size:2.8rem;display:block;margin-bottom:8px}
+.planet-name{font-family:'Fredoka One',cursive;font-size:1.1rem}
+.planet-skill{font-size:.78rem;color:#94A3B8;margin-top:4px}
+.planet-status{font-size:.82rem;color:#FCD34D;margin-top:6px}
+.ch-header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.back-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;border-radius:12px;padding:8px 16px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;transition:background .15s;white-space:nowrap}
+.back-btn:hover{background:rgba(255,255,255,.2)}
+.ch-info{flex:1}
+.ch-info h2{font-family:'Fredoka One',cursive;font-size:1.4rem}
+.ch-info p{font-size:.85rem;color:#94A3B8}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s}
+.dot.done{background:#10B981}
+.dot.current{background:#FBBF24;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.q-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:26px 22px;margin-bottom:16px;backdrop-filter:blur(10px)}
+.q-badge{display:inline-block;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.12);border-radius:20px;padding:3px 12px;margin-bottom:12px;color:#94A3B8;letter-spacing:.5px;text-transform:uppercase}
+.q-text{font-size:clamp(1rem,3.5vw,1.25rem);font-weight:800;line-height:1.45;margin-bottom:18px;color:#F1F5F9}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc-btn{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);color:white;border-radius:16px;padding:15px 10px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;text-align:center;transition:background .15s,border-color .15s,transform .1s}
+.mc-btn:hover:not(:disabled){background:rgba(255,255,255,.16);transform:scale(1.02)}
+.mc-btn:active:not(:disabled){transform:scale(.97)}
+.mc-btn.correct{background:rgba(16,185,129,.25);border-color:#10B981}
+.mc-btn.incorrect{background:rgba(239,68,68,.2);border-color:#EF4444}
+.mc-btn:disabled{cursor:not-allowed}
+.decode-word-card{background:rgba(255,230,109,.06);border:2px solid rgba(255,230,109,.18);border-radius:16px;padding:14px;margin-bottom:14px}
+.decode-big{font-family:'Fredoka One',cursive;font-size:2rem;text-align:center;color:#FFE66D;letter-spacing:4px;margin-bottom:10px}
+.decode-opts{display:flex;gap:8px;flex-wrap:wrap}
+.decode-tag{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:7px 16px;cursor:pointer;font-size:.95rem;font-weight:700;transition:all .15s;color:white}
+.decode-tag:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.decode-tag.correct{background:rgba(16,185,129,.25);border-color:#10B981}
+.decode-tag.incorrect{background:rgba(239,68,68,.2);border-color:#EF4444}
+.decode-tag:disabled{cursor:not-allowed}
+.sort-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;min-height:44px}
+.sort-word{background:rgba(124,58,237,.25);border:2px solid rgba(124,58,237,.5);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:1rem;font-weight:700;transition:all .15s;user-select:none;color:white}
+.sort-word:hover{background:rgba(124,58,237,.45);transform:scale(1.04)}
+.sort-word.selected{outline:3px solid #FFE66D;outline-offset:2px}
+.sort-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.sort-col{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.18);border-radius:16px;padding:12px;min-height:110px}
+.sort-col-head{font-family:'Fredoka One',cursive;font-size:1.1rem;text-align:center;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sort-placed{display:flex;flex-wrap:wrap;gap:6px;min-height:50px}
+.placed-a{background:rgba(255,107,107,.2);border:2px solid rgba(255,107,107,.5);border-radius:10px;padding:6px 12px;font-size:.95rem;font-weight:700;color:white}
+.placed-b{background:rgba(96,165,250,.2);border:2px solid rgba(96,165,250,.5);border-radius:10px;padding:6px 12px;font-size:.95rem;font-weight:700;color:white}
+.col-pick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.col-pick-btn{border-radius:12px;padding:9px 16px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;border:2px solid;color:white;transition:transform .1s}
+.col-pick-btn:hover{transform:scale(1.03)}
+.cancel-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#94A3B8;border-radius:12px;padding:9px 14px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem}
+.check-btn{display:block;width:100%;margin-top:10px;background:linear-gradient(135deg,#059669,#10B981);color:white;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:13px;border:none;border-radius:16px;cursor:pointer;transition:transform .1s}
+.check-btn:hover{transform:scale(1.02)}
+.next-btn{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#7C3AED,#3B82F6);color:white;font-family:'Fredoka One',cursive;font-size:1.15rem;padding:13px;border:none;border-radius:16px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.next-btn:hover{transform:scale(1.02);box-shadow:0 4px 16px rgba(124,58,237,.4)}
+.feedback{border-radius:16px;padding:14px 18px;margin-top:14px;font-size:1.05rem;font-weight:700;text-align:center;animation:popIn .3s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.fb-correct{background:rgba(16,185,129,.2);border:2px solid #10B981;color:#34D399}
+.fb-incorrect{background:rgba(239,68,68,.15);border:2px solid #EF4444;color:#FCA5A5}
+.celeb-wrap{text-align:center;padding:20px}
+.celeb-emoji{font-size:5rem;display:block;animation:bounce .5s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+.celeb-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,6vw,3rem);background:linear-gradient(135deg,#FFE66D,#FB923C,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:14px 0 6px}
+.celeb-sub{font-size:1.1rem;color:#CBD5E1;margin-bottom:18px;line-height:1.5}
+.stars-row{font-size:2.4rem;margin:8px 0;letter-spacing:6px}
+.rescue-box{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(251,191,36,.05));border:2px solid rgba(251,191,36,.4);border-radius:16px;padding:14px 18px;text-align:center;margin-bottom:16px}
+.rescue-box .astro{font-size:2.5rem}
+.rescue-box p{font-size:1rem;font-weight:700;color:#FCD34D;margin-top:4px}
+.victory-wrap{text-align:center;padding:20px}
+.confetti{font-size:5rem;display:block}
+.victory-title{font-family:'Fredoka One',cursive;font-size:clamp(2rem,7vw,3.6rem);background:linear-gradient(135deg,#FFE66D,#FF6B6B,#A78BFA,#60A5FA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:14px 0}
+.score-badge{display:inline-block;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:14px 36px;margin:14px auto;font-size:1.15rem;font-weight:700}
+.rescued-list{text-align:left;max-width:400px;margin:0 auto 22px;list-style:none}
+.rescued-list li{padding:5px 0;font-size:.95rem;color:#CBD5E1}
+.rescued-list li::before{content:'🌟 '}
+@media(max-width:520px){.mc-grid{grid-template-columns:1fr}.sort-cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stars" id="starsContainer"></div>
+<div id="app">
+
+  <!-- TITLE -->
+  <div class="screen active" id="screen-title">
+    <br>
+    <div class="logo">🚀 Phonics Mission<br>Through Space! 🌌</div>
+    <span class="rocket">🛸</span>
+    <p class="tagline">Rescue the astronauts by reading words!</p>
+    <label class="name-label" for="playerName">What is your name, Space Explorer?</label>
+    <input type="text" id="playerName" class="name-input" placeholder="Type your name here" maxlength="20">
+    <div class="card">
+      <h2>📡 Mission Briefing</h2>
+      <p>7 astronauts are stranded on different planets! Travel through space and complete phonics challenges to rescue them.</p>
+      <ul>
+        <li>🔤 Read real and silly words</li>
+        <li>🗂️ Sort words by vowel sound</li>
+        <li>❓ Answer questions about short vowels</li>
+        <li>⭐ Earn stars to rescue each astronaut!</li>
+      </ul>
+    </div>
+    <button class="btn-primary" id="launchBtn">🚀 LAUNCH MISSION!</button>
+  </div>
+
+  <!-- MAP -->
+  <div class="screen" id="screen-map">
+    <div class="map-title">🌌 Galaxy Map</div>
+    <div class="map-sub" id="mapSub">Choose a planet to explore!</div>
+    <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="prog-label" id="progLabel">0 of 7 planets rescued</div>
+    <div class="planet-grid" id="planetGrid"></div>
+  </div>
+
+  <!-- CHALLENGE -->
+  <div class="screen" id="screen-challenge">
+    <div class="ch-header">
+      <button class="back-btn" id="backBtn">← Map</button>
+      <div class="ch-info">
+        <h2 id="chPlanetName"></h2>
+        <p id="chPlanetSkill"></p>
+      </div>
+      <div class="dots" id="progressDots"></div>
+    </div>
+    <div id="challengeContent"></div>
+  </div>
+
+  <!-- CELEBRATION -->
+  <div class="screen" id="screen-celebration">
+    <div class="celeb-wrap">
+      <span class="celeb-emoji" id="celebEmoji">🎉</span>
+      <div class="celeb-title" id="celebTitle">Amazing!</div>
+      <div class="stars-row">⭐⭐⭐</div>
+      <div class="rescue-box">
+        <div class="astro">👨‍🚀</div>
+        <p id="rescueMsg">Astronaut rescued!</p>
+      </div>
+      <p class="celeb-sub" id="celebSub">You did it!</p>
+      <button class="btn-primary" id="continueBtn">🗺️ Back to Map</button>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div class="screen" id="screen-victory">
+    <div class="victory-wrap">
+      <span class="confetti">🎊🏆🎊</span>
+      <div class="victory-title">Mission Complete!</div>
+      <p style="font-size:1.1rem;color:#CBD5E1;margin-bottom:10px">Outstanding work, Space Explorer!</p>
+      <div class="score-badge">
+        🌟 All 7 Astronauts Rescued! 🌟<br>
+        <span id="finalName" style="color:#FFE66D;font-size:1.4rem"></span>
+      </div>
+      <p style="color:#94A3B8;margin-bottom:14px;font-size:.95rem">You mastered all the short vowel sounds!</p>
+      <ul class="rescued-list" id="rescuedList"></ul>
+      <button class="btn-primary" id="playAgainBtn" style="background:linear-gradient(135deg,#059669,#10B981)">🔄 Play Again!</button>
+    </div>
+  </div>
+
+</div>
+<script>
+// ── STARS ──────────────────────────────────────────────────────────
+(function(){
+  var c=document.getElementById('starsContainer');
+  for(var i=0;i<120;i++){
+    var s=document.createElement('div');
+    s.className='star';
+    var sz=Math.random()*2.5+0.5;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;animation-duration:'+(2+Math.random()*4)+'s;animation-delay:'+Math.random()*3+'s;';
+    c.appendChild(s);
+  }
+})();
+
+// ── DATA ───────────────────────────────────────────────────────────
+var PLANETS = [
+  {
+    id:'a', name:'Planet Alphara', emoji:'🔴', color:'#FF6B6B',
+    skill:'Short A /ă/', lesson:'Lesson 35', astronaut:'Commander Alexis',
+    locked:false, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has the short "a" sound like in "cat"?',
+        options:['cake','can','coat','cube'], answer:'can',
+        ok:'"can" has the short a sound — /ă/ like "cat"! 🎯',
+        no:'"can" has the short a sound! The letter a says /ă/.'
+      },
+      { type:'decode',
+        question:'Look at each word. Is it a REAL word or a SILLY (nonsense) word?',
+        words:[{w:'map',a:'real'},{w:'taf',a:'silly'},{w:'hat',a:'real'},{w:'bap',a:'silly'}]
+      },
+      { type:'sort',
+        question:'Sort the words! Put words with Short A in Column 1.',
+        colA:{label:'🔴 Short A',color:'#FF6B6B'},
+        colB:{label:'🚫 Not Short A',color:'#64748B'},
+        words:[{w:'cap',c:'a'},{w:'sit',c:'b'},{w:'ran',c:'a'},{w:'hop',c:'b'},{w:'bat',c:'a'},{w:'rub',c:'b'}]
+      },
+      { type:'mc',
+        question:'Which word fits? "She can ___ with her friends."',
+        options:['play','plan','bake','ride'], answer:'plan',
+        ok:'"plan" has the short a sound /ă/! Great reading! 🎉',
+        no:'"plan" has the short a sound /ă/! p-l-a-n.'
+      }
+    ]
+  },
+  {
+    id:'i', name:'Planet Ixara', emoji:'🟣', color:'#A78BFA',
+    skill:'Short I /ĭ/', lesson:'Lesson 36', astronaut:'Pilot Iris',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has the short "i" sound like in "hit"?',
+        options:['bike','kite','pig','pine'], answer:'pig',
+        ok:'"pig" has the short i sound — /ĭ/ like "hit"! 🐷',
+        no:'"pig" has the short i sound! The letter i says /ĭ/.'
+      },
+      { type:'decode',
+        question:'Is it a REAL word or a SILLY word? Look at the vowel!',
+        words:[{w:'lip',a:'real'},{w:'bif',a:'silly'},{w:'win',a:'real'},{w:'tib',a:'silly'}]
+      },
+      { type:'sort',
+        question:'Sort the words! Short I or Short A?',
+        colA:{label:'🟣 Short I',color:'#A78BFA'},
+        colB:{label:'🔴 Short A',color:'#FF6B6B'},
+        words:[{w:'dig',c:'a'},{w:'mad',c:'b'},{w:'six',c:'a'},{w:'tab',c:'b'},{w:'fin',c:'a'},{w:'nap',c:'b'}]
+      },
+      { type:'mc',
+        question:'Which word rhymes with "big"?',
+        options:['bag','bug','jig','bog'], answer:'jig',
+        ok:'"jig" rhymes with "big" — both have short i /ĭ/! 🎵',
+        no:'"jig" rhymes with "big"! They both have the short i sound.'
+      }
+    ]
+  },
+  {
+    id:'o', name:'Planet Orbix', emoji:'🟢', color:'#34D399',
+    skill:'Short O /ŏ/', lesson:'Lesson 37', astronaut:'Engineer Oscar',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has the short "o" sound like in "hot"?',
+        options:['home','hole','hose','hop'], answer:'hop',
+        ok:'"hop" has the short o sound — /ŏ/ like "hot"! 🐸',
+        no:'"hop" has the short o sound! The letter o says /ŏ/.'
+      },
+      { type:'decode',
+        question:'Is it a REAL word or a SILLY word?',
+        words:[{w:'mop',a:'real'},{w:'dof',a:'silly'},{w:'fog',a:'real'},{w:'wob',a:'silly'}]
+      },
+      { type:'sort',
+        question:'Sort! Short O or Short A?',
+        colA:{label:'🟢 Short O',color:'#34D399'},
+        colB:{label:'🔴 Short A',color:'#FF6B6B'},
+        words:[{w:'top',c:'a'},{w:'jam',c:'b'},{w:'lot',c:'a'},{w:'cap',c:'b'},{w:'dot',c:'a'},{w:'van',c:'b'}]
+      },
+      { type:'mc',
+        question:'How many sounds are in the word "dog"?',
+        options:['1 sound','2 sounds','3 sounds','4 sounds'], answer:'3 sounds',
+        ok:'Yes! d-o-g has 3 sounds: /d/ /ŏ/ /g/! 🐶',
+        no:'d-o-g has 3 sounds: /d/ /ŏ/ /g/!'
+      }
+    ]
+  },
+  {
+    id:'mix', name:'Planet Mixara', emoji:'🩷', color:'#F472B6',
+    skill:'Short A, I & O mixed', lesson:'Lesson 38', astronaut:'Scientist Maya',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'What vowel sound do you hear in "sit"?',
+        options:['short a /ă/','short i /ĭ/','short o /ŏ/','no vowel'], answer:'short i /ĭ/',
+        ok:'Great! "sit" has the short i sound /ĭ/! 🎯',
+        no:'"sit" has the short i sound /ĭ/ — like in "pig" and "bin"!'
+      },
+      { type:'sort',
+        question:'Sort these words by their vowel sound!',
+        colA:{label:'🔴 Short A',color:'#FF6B6B'},
+        colB:{label:'🟣 Short I',color:'#A78BFA'},
+        words:[{w:'bag',c:'a'},{w:'bit',c:'b'},{w:'ran',c:'a'},{w:'drip',c:'b'},{w:'glad',c:'a'},{w:'spin',c:'b'}]
+      },
+      { type:'decode',
+        question:'Read each word. Is it REAL or SILLY?',
+        words:[{w:'flop',a:'real'},{w:'grim',a:'real'},{w:'zab',a:'silly'},{w:'drit',a:'silly'}]
+      },
+      { type:'mc',
+        question:'Which word does NOT have a short vowel sound?',
+        options:['clip','hop','cake','win'], answer:'cake',
+        ok:'"cake" has a LONG a sound! Short vowels say /ă/ /ĭ/ /ŏ/ /ŭ/ /ĕ/! 🎂',
+        no:'"cake" has a long a sound — the silent e makes the a say its name!'
+      }
+    ]
+  },
+  {
+    id:'u', name:'Planet Umbra', emoji:'🟡', color:'#FBBF24',
+    skill:'Short U /ŭ/', lesson:'Lesson 39', astronaut:'Navigator Uma',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has the short "u" sound like in "sun"?',
+        options:['use','cute','bug','blue'], answer:'bug',
+        ok:'"bug" has the short u sound — /ŭ/ like "sun"! 🐛',
+        no:'"bug" has the short u sound! The letter u says /ŭ/.'
+      },
+      { type:'decode',
+        question:'Is it a REAL word or a SILLY word?',
+        words:[{w:'mud',a:'real'},{w:'fub',a:'silly'},{w:'tug',a:'real'},{w:'vun',a:'silly'}]
+      },
+      { type:'sort',
+        question:'Sort! Short U or Short O?',
+        colA:{label:'🟡 Short U',color:'#FBBF24'},
+        colB:{label:'🟢 Short O',color:'#34D399'},
+        words:[{w:'cup',c:'a'},{w:'fog',c:'b'},{w:'bus',c:'a'},{w:'mop',c:'b'},{w:'run',c:'a'},{w:'dot',c:'b'}]
+      },
+      { type:'mc',
+        question:'Which word rhymes with "fun"?',
+        options:['fan','fin','bun','bin'], answer:'bun',
+        ok:'"bun" rhymes with "fun" — both have the /ŭ/ sound! 🍞',
+        no:'"bun" rhymes with "fun"! They both have the short u sound.'
+      }
+    ]
+  },
+  {
+    id:'e', name:'Planet Electra', emoji:'🔵', color:'#60A5FA',
+    skill:'Short E /ĕ/', lesson:'Lesson 40', astronaut:'Doctor Elena',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has the short "e" sound like in "bed"?',
+        options:['eat','even','belt','bee'], answer:'belt',
+        ok:'"belt" has the short e sound — /ĕ/ like "bed"! 🎯',
+        no:'"belt" has the short e sound! The letter e says /ĕ/.'
+      },
+      { type:'decode',
+        question:'Is it a REAL word or a SILLY word?',
+        words:[{w:'red',a:'real'},{w:'keb',a:'silly'},{w:'nest',a:'real'},{w:'tep',a:'silly'}]
+      },
+      { type:'sort',
+        question:'Sort by vowel sound! Short E or Short U?',
+        colA:{label:'🔵 Short E',color:'#60A5FA'},
+        colB:{label:'🟡 Short U',color:'#FBBF24'},
+        words:[{w:'web',c:'a'},{w:'jug',c:'b'},{w:'pet',c:'a'},{w:'bud',c:'b'},{w:'step',c:'a'},{w:'stun',c:'b'}]
+      },
+      { type:'mc',
+        question:'Which word fits? "The hen sat on her ___."',
+        options:['egg','age','eel','eve'], answer:'egg',
+        ok:'"egg" fits! It has the short e sound /ĕ/! 🥚',
+        no:'"egg" fits! It has the short e sound /ĕ/.'
+      }
+    ]
+  },
+  {
+    id:'all', name:'Planet All-Star', emoji:'🟠', color:'#FB923C',
+    skill:'All 5 short vowels!', lesson:'Lesson 41', astronaut:'Captain Zara',
+    locked:true, completed:false,
+    challenges:[
+      { type:'mc',
+        question:'Which word has a DIFFERENT vowel sound from the others?',
+        options:['cat','bat','bit','hat'], answer:'bit',
+        ok:'"bit" has short i /ĭ/ — the others all have short a /ă/! 🕵️',
+        no:'"bit" is different! It has short i /ĭ/ while the others have short a /ă/.'
+      },
+      { type:'sort',
+        question:'Big challenge! Sort by vowel: Short A or Short E?',
+        colA:{label:'🔴 Short A',color:'#FF6B6B'},
+        colB:{label:'🔵 Short E',color:'#60A5FA'},
+        words:[{w:'clam',c:'a'},{w:'then',c:'b'},{w:'grab',c:'a'},{w:'shed',c:'b'},{w:'plan',c:'a'},{w:'text',c:'b'}]
+      },
+      { type:'decode',
+        question:'Super challenge! These words are longer — Real or Silly?',
+        words:[{w:'napkin',a:'real'},{w:'shibbet',a:'silly'},{w:'rabbit',a:'real'},{w:'flumpit',a:'silly'}]
+      },
+      { type:'mc',
+        question:'Which sentence uses ALL five short vowel sounds?',
+        options:['The big red fox can run.','The nice cake is sweet.','My kite flew high in the sky.','The blue moon shines bright.'],
+        answer:'The big red fox can run.',
+        ok:'YES! big/ĭ/, red/ĕ/, fox/ŏ/, can/ă/, run/ŭ/ — all five short vowels! 🏆',
+        no:'"The big red fox can run" — big/ĭ/ red/ĕ/ fox/ŏ/ can/ă/ run/ŭ/ — all 5 short vowels!'
+      }
+    ]
+  }
+];
+
+var CELEBS = [
+  {emoji:'🎉',title:'Amazing Work!',sub:'You are a phonics superstar!'},
+  {emoji:'🌟',title:'Stellar Job!',sub:'You blasted through that challenge!'},
+  {emoji:'🏆',title:'Incredible!',sub:'That astronaut is SO happy you came!'},
+  {emoji:'🚀',title:'Zoom! Zoom!',sub:'You are flying through the galaxy!'},
+  {emoji:'💫',title:'Out of This World!',sub:'Short vowels? No problem for you!'},
+  {emoji:'🎊',title:'Spectacular!',sub:'One more astronaut is safe!'},
+  {emoji:'⭐',title:'You Are a Star!',sub:'Mission accomplished, Explorer!'}
+];
+
+// ── STATE ──────────────────────────────────────────────────────────
+var playerName = 'Explorer';
+var currentPlanet = null;
+var currentChIdx = 0;
+var sortPlaced = {};
+var pendingWord = null;
+var decodeAnswered = 0;
+
+// ── HELPERS ────────────────────────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function $(id){return document.getElementById(id);}
+
+// ── INIT BUTTONS (safe, no inline handlers) ────────────────────────
+document.getElementById('launchBtn').addEventListener('click', startGame);
+document.getElementById('backBtn').addEventListener('click', goToMap);
+document.getElementById('continueBtn').addEventListener('click', afterCelebration);
+document.getElementById('playAgainBtn').addEventListener('click', restartGame);
+
+// ── GAME FLOW ──────────────────────────────────────────────────────
+function startGame(){
+  var n = $('playerName').value.trim();
+  playerName = n || 'Explorer';
+  showScreen('screen-map');
+  renderMap();
+}
+
+function goToMap(){
+  showScreen('screen-map');
+  renderMap();
+}
+
+function renderMap(){
+  var done = PLANETS.filter(function(p){return p.completed;}).length;
+  $('progFill').style.width = (done/7*100)+'%';
+  $('progLabel').textContent = done+' of 7 planets rescued — Keep going, '+playerName+'!';
+  $('mapSub').textContent = done===0 ? '🛸 Start with Planet Alphara!' : done===7 ? '🏆 All planets rescued!' : '⚡ Choose your next planet!';
+
+  var grid = $('planetGrid');
+  grid.innerHTML = '';
+  PLANETS.forEach(function(p, i){
+    var card = document.createElement('div');
+    card.className = 'planet-card'+(p.locked?' locked':'')+(p.completed?' completed':'');
+    card.style.borderColor = p.completed ? '#10B981' : p.locked ? '' : p.color;
+    card.innerHTML =
+      '<span class="planet-emoji">'+p.emoji+'</span>'+
+      '<div class="planet-name" style="color:'+p.color+'">'+p.name+'</div>'+
+      '<div class="planet-skill">'+p.skill+'</div>'+
+      '<div class="planet-status">'+(p.completed?'✅ Rescued!':p.locked?'🔒 Locked':'👨‍🚀 Needs Rescue!')+'</div>'+
+      (p.completed?'<div class="planet-check">✓</div>':p.locked?'<div class="planet-lock">🔒</div>':'');
+    if(!p.locked){
+      (function(idx){card.addEventListener('click',function(){startPlanet(idx);});})(i);
+    }
+    grid.appendChild(card);
+  });
+}
+
+function startPlanet(idx){
+  currentPlanet = idx;
+  currentChIdx = 0;
+  var p = PLANETS[idx];
+  $('chPlanetName').textContent = p.emoji+' '+p.name;
+  $('chPlanetSkill').textContent = p.skill+' · '+p.lesson;
+  showScreen('screen-challenge');
+  renderChallenge();
+}
+
+function renderDots(total){
+  var c = $('progressDots');
+  c.innerHTML = '';
+  for(var i=0;i<total;i++){
+    var d = document.createElement('div');
+    d.className = 'dot'+(i<currentChIdx?' done':i===currentChIdx?' current':'');
+    c.appendChild(d);
+  }
+}
+
+function renderChallenge(){
+  var p = PLANETS[currentPlanet];
+  var ch = p.challenges[currentChIdx];
+  renderDots(p.challenges.length);
+  var cont = $('challengeContent');
+  cont.innerHTML = '';
+
+  if(ch.type==='mc') renderMC(ch, cont);
+  else if(ch.type==='decode') renderDecode(ch, cont);
+  else if(ch.type==='sort'){ sortPlaced={}; pendingWord=null; renderSort(ch, cont); }
+}
+
+// ── MULTIPLE CHOICE ────────────────────────────────────────────────
+function renderMC(ch, cont){
+  var div = document.createElement('div');
+  div.className = 'q-card';
+  div.innerHTML = '<span class="q-badge">❓ Multiple Choice</span><div class="q-text">'+ch.question+'</div><div class="mc-grid" id="mcGrid"></div><div id="mcFeedback"></div>';
+  cont.appendChild(div);
+  var grid = document.getElementById('mcGrid');
+  ch.options.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'mc-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', function(){checkMC(btn, opt, ch, grid);});
+    grid.appendChild(btn);
+  });
+}
+
+function checkMC(btn, chosen, ch, grid){
+  grid.querySelectorAll('.mc-btn').forEach(function(b){b.disabled=true;});
+  var fb = document.getElementById('mcFeedback');
+  if(chosen===ch.answer){
+    btn.classList.add('correct');
+    fb.innerHTML = '<div class="feedback fb-correct">🎉 '+ch.ok+'</div>';
+  } else {
+    btn.classList.add('incorrect');
+    grid.querySelectorAll('.mc-btn').forEach(function(b){if(b.textContent===ch.answer)b.classList.add('correct');});
+    fb.innerHTML = '<div class="feedback fb-incorrect">💡 '+ch.no+'</div>';
+  }
+  var nb = document.createElement('button');
+  nb.className = 'next-btn'; nb.textContent = 'Next ➜';
+  nb.addEventListener('click', nextChallenge);
+  fb.appendChild(nb);
+}
+
+// ── DECODE ────────────────────────────────────────────────────────
+function renderDecode(ch, cont){
+  decodeAnswered = 0;
+  var div = document.createElement('div');
+  div.className = 'q-card';
+  div.innerHTML = '<span class="q-badge">🔤 Decode Words</span><div class="q-text">'+ch.question+'</div><div id="decodeWords"></div><div id="decodeNext" style="display:none"></div>';
+  cont.appendChild(div);
+  var dw = document.getElementById('decodeWords');
+  ch.words.forEach(function(item, i){
+    var wcard = document.createElement('div');
+    wcard.className = 'decode-word-card';
+    wcard.innerHTML = '<div class="decode-big">'+item.w+'</div><div class="decode-opts"><button class="decode-tag" id="real'+i+'">✅ Real Word</button><button class="decode-tag" id="silly'+i+'">🤪 Silly Word</button></div><div id="dfb'+i+'"></div>';
+    dw.appendChild(wcard);
+    document.getElementById('real'+i).addEventListener('click', function(){checkDecode('real', item.a, i, ch.words.length);});
+    document.getElementById('silly'+i).addEventListener('click', function(){checkDecode('silly', item.a, i, ch.words.length);});
+  });
+}
+
+function checkDecode(chosen, answer, idx, total){
+  var rb = document.getElementById('real'+idx);
+  var sb = document.getElementById('silly'+idx);
+  rb.disabled=true; sb.disabled=true;
+  var fb = document.getElementById('dfb'+idx);
+  if(chosen===answer){
+    (chosen==='real'?rb:sb).classList.add('correct');
+    fb.innerHTML='<div class="feedback fb-correct" style="margin-top:8px;font-size:.92rem">✅ Correct!</div>';
+  } else {
+    (chosen==='real'?rb:sb).classList.add('incorrect');
+    (chosen==='real'?sb:rb).classList.add('correct');
+    fb.innerHTML='<div class="feedback fb-incorrect" style="margin-top:8px;font-size:.92rem">💡 This is '+(answer==='real'?'a real word':'a silly word')+'!</div>';
+  }
+  decodeAnswered++;
+  if(decodeAnswered>=total){
+    var dn = document.getElementById('decodeNext');
+    dn.style.display='block';
+    var nb = document.createElement('button');
+    nb.className='next-btn'; nb.textContent='Next ➜';
+    nb.addEventListener('click', nextChallenge);
+    dn.appendChild(nb);
+  }
+}
+
+// ── SORT ─────────────────────────────────────────────────────────
+function renderSort(ch, cont){
+  var target = cont || $('challengeContent');
+  target.innerHTML = '';
+  var div = document.createElement('div');
+  div.className = 'q-card';
+
+  // Bank of unplaced words
+  var unplaced = ch.words.filter(function(item){return !sortPlaced[item.w];});
+  var inA = ch.words.filter(function(item){return sortPlaced[item.w]==='a';});
+  var inB = ch.words.filter(function(item){return sortPlaced[item.w]==='b';});
+
+  var html = '<span class="q-badge">🗂️ Word Sort</span><div class="q-text">'+ch.question+'</div>';
+  html += '<div class="sort-bank" id="sortBank">';
+  unplaced.forEach(function(item){html+='<div class="sort-word" id="sw_'+item.w+'">'+item.w+'</div>';});
+  if(unplaced.length===0) html+='<span style="color:#64748B;font-style:italic">All words placed!</span>';
+  html += '</div>';
+  html += '<div id="colPick" style="display:none" class="col-pick"></div>';
+  html += '<div class="sort-cols">';
+  html += '<div class="sort-col"><div class="sort-col-head" style="color:'+ch.colA.color+'">'+ch.colA.label+'</div><div class="sort-placed" id="sortColA">';
+  inA.forEach(function(item){html+='<div class="placed-a">'+item.w+'</div>';});
+  html += '</div></div>';
+  html += '<div class="sort-col"><div class="sort-col-head" style="color:'+ch.colB.color+'">'+ch.colB.label+'</div><div class="sort-placed" id="sortColB">';
+  inB.forEach(function(item){html+='<div class="placed-b">'+item.w+'</div>';});
+  html += '</div></div></div>';
+  html += '<div id="sortFeedback"></div>';
+  if(unplaced.length===0){
+    html += '<button class="check-btn" id="checkSortBtn">✅ Check My Answers!</button>';
+  }
+  div.innerHTML = html;
+  target.appendChild(div);
+
+  // Attach events to bank words
+  unplaced.forEach(function(item){
+    var el = document.getElementById('sw_'+item.w);
+    if(el) el.addEventListener('click', function(){pickWord(item.w, ch);});
+  });
+  if(unplaced.length===0){
+    var csb = document.getElementById('checkSortBtn');
+    if(csb) csb.addEventListener('click', function(){checkSort(ch);});
+  }
+}
+
+function pickWord(word, ch){
+  // Deselect if same word clicked again
+  if(pendingWord===word){
+    pendingWord=null;
+    document.querySelectorAll('.sort-word').forEach(function(el){el.classList.remove('selected');});
+    document.getElementById('colPick').style.display='none';
+    return;
+  }
+  pendingWord = word;
+  document.querySelectorAll('.sort-word').forEach(function(el){el.classList.remove('selected');});
+  var el = document.getElementById('sw_'+word);
+  if(el) el.classList.add('selected');
+
+  // Show column picker
+  var cp = document.getElementById('colPick');
+  cp.innerHTML='';
+  cp.style.display='flex';
+
+  var btnA = document.createElement('button');
+  btnA.className='col-pick-btn';
+  btnA.textContent='Put in '+ch.colA.label;
+  btnA.style.background=ch.colA.color+'33';
+  btnA.style.borderColor=ch.colA.color;
+  btnA.addEventListener('click', function(){assignWord(word,'a',ch);});
+  cp.appendChild(btnA);
+
+  var btnB = document.createElement('button');
+  btnB.className='col-pick-btn';
+  btnB.textContent='Put in '+ch.colB.label;
+  btnB.style.background=ch.colB.color+'33';
+  btnB.style.borderColor=ch.colB.color;
+  btnB.addEventListener('click', function(){assignWord(word,'b',ch);});
+  cp.appendChild(btnB);
+
+  var cancelB = document.createElement('button');
+  cancelB.className='cancel-btn';
+  cancelB.textContent='Cancel';
+  cancelB.addEventListener('click', function(){
+    pendingWord=null;
+    document.querySelectorAll('.sort-word').forEach(function(e){e.classList.remove('selected');});
+    cp.style.display='none';
+  });
+  cp.appendChild(cancelB);
+}
+
+function assignWord(word, col, ch){
+  sortPlaced[word]=col;
+  pendingWord=null;
+  renderSort(ch, null);
+}
+
+function checkSort(ch){
+  var allOk=true; var wrong=[];
+  ch.words.forEach(function(item){
+    if(sortPlaced[item.w]!==item.c){allOk=false; wrong.push(item.w);}
+  });
+  var fb = document.getElementById('sortFeedback');
+  if(allOk){
+    fb.innerHTML='<div class="feedback fb-correct">🎉 Perfect! All words sorted correctly!</div>';
+    var nb=document.createElement('button'); nb.className='next-btn'; nb.textContent='Next ➜';
+    nb.addEventListener('click', nextChallenge);
+    fb.appendChild(nb);
+  } else {
+    fb.innerHTML='<div class="feedback fb-incorrect">💡 Almost! Check: <strong>'+wrong.join(', ')+'</strong> — try moving them!</div>';
+    wrong.forEach(function(w){delete sortPlaced[w];});
+    setTimeout(function(){renderSort(ch, null);}, 1300);
+  }
+}
+
+// ── PROGRESSION ───────────────────────────────────────────────────
+function nextChallenge(){
+  var p = PLANETS[currentPlanet];
+  currentChIdx++;
+  if(currentChIdx>=p.challenges.length){
+    completePlanet();
+  } else {
+    renderChallenge();
+    window.scrollTo(0,0);
+  }
+}
+
+function completePlanet(){
+  var p = PLANETS[currentPlanet];
+  p.completed=true;
+  if(currentPlanet+1<PLANETS.length) PLANETS[currentPlanet+1].locked=false;
+  var c = CELEBS[currentPlanet % CELEBS.length];
+  $('celebEmoji').textContent=c.emoji;
+  $('celebTitle').textContent=c.title;
+  $('celebSub').textContent=c.sub;
+  $('rescueMsg').textContent='You rescued '+p.astronaut+'! 🧑‍🚀';
+  showScreen('screen-celebration');
+}
+
+function afterCelebration(){
+  if(PLANETS.every(function(p){return p.completed;})){
+    showVictory();
+  } else {
+    showScreen('screen-map');
+    renderMap();
+  }
+}
+
+function showVictory(){
+  $('finalName').textContent=playerName;
+  var list=$('rescuedList');
+  list.innerHTML='';
+  PLANETS.forEach(function(p){
+    var li=document.createElement('li');
+    li.textContent=p.astronaut+' from '+p.name+' ('+p.skill+')';
+    list.appendChild(li);
+  });
+  showScreen('screen-victory');
+}
+
+function restartGame(){
+  PLANETS.forEach(function(p,i){p.completed=false;p.locked=i!==0;});
+  currentPlanet=null; currentChIdx=0; sortPlaced={}; pendingWord=null;
+  showScreen('screen-title');
+}
+</script>
+</body>
+</html>
